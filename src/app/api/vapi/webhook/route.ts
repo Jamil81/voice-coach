@@ -5,7 +5,6 @@ import { buildSummaryPrompt } from '@/lib/grow-prompt'
 import { NextRequest, NextResponse } from 'next/server'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(req: NextRequest) {
   // Verify webhook secret
@@ -109,6 +108,7 @@ export async function POST(req: NextRequest) {
     .eq('id', session.id)
 
   // Send summary email
+  const resend = new Resend(process.env.RESEND_API_KEY)
   if (profile?.email) {
     const actionItemsHtml = summaryData.action_items.length
       ? `<h3>Your commitments from this session:</h3><ul>${summaryData.action_items
